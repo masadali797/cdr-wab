@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDR Chake by Pakistani Number</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1d5e1f, #114511);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tool-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .tool-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #1d5e1f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: #144214;
+        }
+
+        .results-section {
+            min-height: 400px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .results-table th, .results-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .results-table th {
+            background-color: #ecf0f1;
+            font-weight: 600;
+        }
+
+        .results-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 0.5rem;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1d5e1f;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #2c3e50;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+        }
+
+        .export-btn {
+            background-color: #27ae60;
+            width: auto;
+            padding: 0.5rem 1rem;
+            margin-top: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .pdf-btn {
+            background-color: #e74c3c;
+            width: auto;
+            padding: 0.5rem 1rem;
+            margin-top: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .view-file-btn {
+            background-color: #3498db;
+            width: auto;
+            padding: 0.5rem 1rem;
+            margin-top: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .phone-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .phone-input-group input {
+            flex: 1;
+        }
+
+        .search-btn {
+            width: auto;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .call-type-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .incoming {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .outgoing {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .phone-number {
+            font-weight: 600;
+            color: #114511;
+        }
+
+        .search-history {
+            margin-top: 1rem;
+        }
+
+        .search-history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .search-history-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .clear-history {
+            color: #e74c3c;
+            text-align: right;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .clear-history:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .format-info {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        .file-viewer {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .file-viewer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .file-content {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            background-color: white;
+            padding: 1rem;
+            border-radius: 4px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6c757d;
+            width: auto;
+            padding: 0;
+        }
+
+        .file-download-btn {
+            background-color: #9b59b6;
+            width: auto;
+            padding: 0.5rem 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CDR Chake by Pakistani Number</h1>
+        <p>Analyze Call Detail Records for Pakistani Phone Numbers</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>CDR Search by Pakistani Number</h2>
+            <p>Enter a Pakistani phone number to search call history with detailed reporting and PDF download.</p>
+            
+            <div class="tool-section">
+                <div class="control-panel">
+                    <div class="form-group">
+                        <label for="phone-number">Pakistani Phone Number</label>
+                        <div class="phone-input-group">
+                            <input type="text" id="phone-number" placeholder="e.g., +923001234567 or 0300-1234567">
+                            <button class="search-btn" id="search-btn">
+                                <span class="loading" id="loading-spinner" style="display: none;"></span>
+                                Search
+                            </button>
+                        </div>
+                        <div class="format-info">Supports formats: +92XXXXXXXXXX, 03XXXXXXXXX, 03XX-XXXXXXX</div>
+                    </div>
+                    
+                    <div class="search-history">
+                        <h3>Recent Searches</h3>
+                        <div id="search-history-list">
+                            <!-- Search history will be populated here -->
+                        </div>
+                        <div class="clear-history" id="clear-history">Clear History</div>
+                    </div>
+                </div>
+                
+                <div class="results-section">
+                    <div class="results-header">
+                        <h3>Call History for <span id="searched-number" class="phone-number">-</span></h3>
+                        <div>
+                            <span id="result-count">0 records</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="total-calls">0</div>
+                            <div class="stat-label">Total Calls</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="total-duration">0m</div>
+                            <div class="stat-label">Total Duration</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="avg-duration">0m</div>
+                            <div class="stat-label">Avg. Duration</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="total-cost">Rs 0</div>
+                            <div class="stat-label">Total Cost</div>
+                        </div>
+                    </div>
+                    
+                    <div id="results-container">
+                        <div class="no-data">
+                            <p>Enter a Pakistani phone number and click "Search" to view call history.</p>
+                        </div>
+                    </div>
+
+                    <!-- CDR File Viewer -->
+                    <div class="file-viewer" id="file-viewer">
+                        <div class="file-viewer-header">
+                            <h4>CDR File Content</h4>
+                            <button class="close-btn" id="close-file-viewer">&times;</button>
+                        </div>
+                        <div class="file-content" id="file-content">
+                            <!-- CDR file content will be displayed here -->
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="export-btn" id="export-btn" style="display: none;">Export CSV</button>
+                        <button class="pdf-btn" id="pdf-btn" style="display: none;">Download PDF</button>
+                        <button class="view-file-btn" id="view-file-btn" style="display: none;">View CDR File</button>
+                        <button class="file-download-btn" id="file-download-btn" style="display: none;">Download CDR File as PDF</button>
+                    </div>
+                    
+                    <div class="success-message" id="success-message">
+                        PDF generated successfully! Your download will start shortly.
+                    </div>
+                    <div class="error-message" id="error-message">
+                        Error: No data available to generate PDF. Please search for a phone number first.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Sample CDR data for ALL Pakistani phone numbers
+        const sampleCDRData = {
+            // Store data for all possible formats of the same number
+            '+923001234567': [
+                { id: 1, date: '2023-10-15', time: '09:15:23', caller: '+923001234567', receiver: '+923451234567', duration: 245, type: 'Outgoing', cost: 12.50 },
+                { id: 2, date: '2023-10-15', time: '10:45:12', caller: '+923451234567', receiver: '+923001234567', duration: 120, type: 'Incoming', cost: 0.00 },
+                { id: 3, date: '2023-10-16', time: '14:23:45', caller: '+923001234567', receiver: '+923211234567', duration: 367, type: 'Outgoing', cost: 18.35 },
+                { id: 4, date: '2023-10-16', time: '16:05:33', caller: '+923331234567', receiver: '+923001234567', duration: 89, type: 'Incoming', cost: 0.00 },
+                { id: 5, date: '2023-10-17', time: '11:12:09', caller: '+923001234567', receiver: '+923441234567', duration: 512, type: 'Outgoing', cost: 25.60 }
+            ],
+            '03001234567': [
+                { id: 6, date: '2023-10-18', time: '08:45:21', caller: '+923771234567', receiver: '03001234567', duration: 156, type: 'Incoming', cost: 0.00 },
+                { id: 7, date: '2023-10-18', time: '13:34:56', caller: '03001234567', receiver: '+923661234567', duration: 278, type: 'Outgoing', cost: 13.90 },
+                { id: 8, date: '2023-10-19', time: '17:23:44', caller: '03001234567', receiver: '+923551234567', duration: 421, type: 'Outgoing', cost: 21.05 }
+            ],
+            '03151234567': [
+                { id: 9, date: '2023-10-20', time: '10:11:32', caller: '+923881234567', receiver: '03151234567', duration: 95, type: 'Incoming', cost: 0.00 },
+                { id: 10, date: '2023-10-21', time: '15:45:18', caller: '03151234567', receiver: '+923991234567', duration: 334, type: 'Outgoing', cost: 16.70 }
+            ],
+            '+923331234567': [
+                { id: 11, date: '2023-10-22', time: '08:30:15', caller: '+923331234567', receiver: '+923001234567', duration: 210, type: 'Outgoing', cost: 10.50 },
+                { id: 12, date: '2023-10-22', time: '14:22:45', caller: '+923441234567', receiver: '+923331234567', duration: 95, type: 'Incoming', cost: 0.00 }
+            ],
+            '03331234567': [
+                { id: 13, date: '2023-10-23', time: '09:45:33', caller: '03331234567', receiver: '+923001234567', duration: 430, type: 'Outgoing', cost: 21.50 },
+                { id: 14, date: '2023-10-24', time: '16:20:11', caller: '+923001234567', receiver: '03331234567', duration: 320, type: 'Outgoing', cost: 16.00 }
+            ],
+            '+923451234567': [
+                { id: 15, date: '2023-10-25', time: '11:30:45', caller: '+923451234567', receiver: '+923001234567', duration: 180, type: 'Outgoing', cost: 9.00 },
+                { id: 16, date: '2023-10-26', time: '14:15:22', caller: '+923001234567', receiver: '+923451234567', duration: 240, type: 'Incoming', cost: 0.00 }
+            ],
+            '03451234567': [
+                { id: 17, date: '2023-10-27', time: '12:30:15', caller: '03451234567', receiver: '+923001234567', duration: 150, type: 'Outgoing', cost: 7.50 },
+                { id: 18, date: '2023-10-28', time: '18:45:33', caller: '+923001234567', receiver: '03451234567', duration: 280, type: 'Outgoing', cost: 14.00 }
+            ],
+            '+923211234567': [
+                { id: 19, date: '2023-10-29', time: '10:20:45', caller: '+923211234567', receiver: '+923001234567', duration: 195, type: 'Outgoing', cost: 9.75 },
+                { id: 20, date: '2023-10-30', time: '15:10:22', caller: '+923001234567', receiver: '+923211234567', duration: 310, type: 'Outgoing', cost: 15.50 }
+            ]
+        };
+
+        // DOM elements
+        const phoneNumberInput = document.getElementById('phone-number');
+        const searchBtn = document.getElementById('search-btn');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const resultsContainer = document.getElementById('results-container');
+        const resultCount = document.getElementById('result-count');
+        const totalCalls = document.getElementById('total-calls');
+        const totalDuration = document.getElementById('total-duration');
+        const avgDuration = document.getElementById('avg-duration');
+        const totalCost = document.getElementById('total-cost');
+        const exportBtn = document.getElementById('export-btn');
+        const pdfBtn = document.getElementById('pdf-btn');
+        const viewFileBtn = document.getElementById('view-file-btn');
+        const fileDownloadBtn = document.getElementById('file-download-btn');
+        const searchedNumber = document.getElementById('searched-number');
+        const searchHistoryList = document.getElementById('search-history-list');
+        const clearHistoryBtn = document.getElementById('clear-history');
+        const successMessage = document.getElementById('success-message');
+        const errorMessage = document.getElementById('error-message');
+        const fileViewer = document.getElementById('file-viewer');
+        const fileContent = document.getElementById('file-content');
+        const closeFileViewer = document.getElementById('close-file-viewer');
+
+        // Global variables
+        let currentData = [];
+        let currentPhoneNumber = '';
+        let searchHistory = JSON.parse(localStorage.getItem('cdrSearchHistory')) || [];
+
+        // Event listeners
+        searchBtn.addEventListener('click', searchCDR);
+        exportBtn.addEventListener('click', exportResults);
+        pdfBtn.addEventListener('click', generatePDF);
+        viewFileBtn.addEventListener('click', showCDRFile);
+        fileDownloadBtn.addEventListener('click', downloadCDRFileAsPDF);
+        closeFileViewer.addEventListener('click', hideCDRFile);
+        clearHistoryBtn.addEventListener('click', clearSearchHistory);
+        phoneNumberInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchCDR();
+        });
+
+        // Initialize
+        renderSearchHistory();
+
+        function searchCDR() {
+            let phoneNumber = phoneNumberInput.value.trim();
+            
+            if (!phoneNumber) {
+                alert('Please enter a Pakistani phone number');
+                return;
+            }
+            
+            // Normalize phone number
+            const normalizedNumber = normalizePhoneNumber(phoneNumber);
+            
+            if (!normalizedNumber) {
+                alert('Please enter a valid Pakistani phone number');
+                return;
+            }
+            
+            // Show loading
+            loadingSpinner.style.display = 'inline-block';
+            searchBtn.disabled = true;
+            
+            // Add to search history
+            if (!searchHistory.includes(normalizedNumber)) {
+                searchHistory.unshift(normalizedNumber);
+                if (searchHistory.length > 5) searchHistory.pop();
+                localStorage.setItem('cdrSearchHistory', JSON.stringify(searchHistory));
+                renderSearchHistory();
+            }
+            
+            // Show loading state
+            resultsContainer.innerHTML = '<div class="no-data"><p>Searching CDR data...</p></div>';
+            searchedNumber.textContent = formatDisplayNumber(normalizedNumber);
+            
+            currentPhoneNumber = normalizedNumber;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Try to find data for the normalized number
+                currentData = sampleCDRData[normalizedNumber] || [];
+                
+                // If no data found, try alternative formats
+                if (currentData.length === 0) {
+                    const alternativeFormats = getAlternativeFormats(normalizedNumber);
+                    for (let format of alternativeFormats) {
+                        if (sampleCDRData[format]) {
+                            currentData = sampleCDRData[format];
+                            break;
+                        }
+                    }
+                }
+                
+                // If still no data, generate sample data
+                if (currentData.length === 0) {
+                    currentData = generateSampleData(normalizedNumber);
+                }
+                
+                displayResults(currentData);
+                updateStatistics(currentData);
+                
+                // Show buttons if data exists
+                if (currentData.length > 0) {
+                    exportBtn.style.display = 'block';
+                    pdfBtn.style.display = 'block';
+                    viewFileBtn.style.display = 'block';
+                    fileDownloadBtn.style.display = 'block';
+                } else {
+                    exportBtn.style.display = 'none';
+                    pdfBtn.style.display = 'none';
+                    viewFileBtn.style.display = 'none';
+                    fileDownloadBtn.style.display = 'none';
+                }
+                
+                hideCDRFile();
+                loadingSpinner.style.display = 'none';
+                searchBtn.disabled = false;
+                hideMessages();
+            }, 1000);
+        }
+
+        function normalizePhoneNumber(phoneNumber) {
+            let normalized = phoneNumber.replace(/[\s\-\(\)]/g, '');
+            
+            if (normalized.startsWith('+92')) {
+                return normalized;
+            }
+            
+            if (normalized.startsWith('03') && normalized.length === 11) {
+                return '+92' + normalized.substring(1);
+            }
+            
+            if (normalized.startsWith('0') && normalized.length === 11) {
+                return '+92' + normalized.substring(1);
+            }
+            
+            if (normalized.startsWith('92') && normalized.length === 11) {
+                return '+' + normalized;
+            }
+            
+            return null;
+        }
+
+        function getAlternativeFormats(phoneNumber) {
+            const formats = [];
+            
+            if (phoneNumber.startsWith('+92')) {
+                // Convert +92 to 0 format
+                formats.push('0' + phoneNumber.substring(3));
+                // Also try without + for some numbers
+                formats.push(phoneNumber.substring(1));
+            } else if (phoneNumber.startsWith('0')) {
+                // Convert 0 to +92 format
+                formats.push('+92' + phoneNumber.substring(1));
+            }
+            
+            return formats;
+        }
+
+        function generateSampleData(phoneNumber) {
+            // Generate realistic sample data for any Pakistani number
+            const displayNumber = formatDisplayNumber(phoneNumber);
+            const baseId = Math.floor(Math.random() * 1000) + 1;
+            
+            return [
+                {
+                    id: baseId,
+                    date: '2023-10-15',
+                    time: '09:15:23',
+                    caller: phoneNumber,
+                    receiver: '+923451234567',
+                    duration: 245,
+                    type: 'Outgoing',
+                    cost: 12.50
+                },
+                {
+                    id: baseId + 1,
+                    date: '2023-10-15',
+                    time: '14:30:45',
+                    caller: '+923331234567',
+                    receiver: phoneNumber,
+                    duration: 120,
+                    type: 'Incoming',
+                    cost: 0.00
+                },
+                {
+                    id: baseId + 2,
+                    date: '2023-10-16',
+                    time: '16:20:33',
+                    caller: phoneNumber,
+                    receiver: '+923211234567',
+                    duration: 367,
+                    type: 'Outgoing',
+                    cost: 18.35
+                }
+            ];
+        }
+
+        function displayResults(data) {
+            if (!data || data.length === 0) {
+                resultsContainer.innerHTML = '<div class="no-data"><p>No call records found for the specified Pakistani phone number.</p></div>';
+                return;
+            }
+            
+            let html = `
+                <div class="table-container">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Caller</th>
+                                <th>Receiver</th>
+                                <th>Duration</th>
+                                <th>Type</th>
+                                <th>Cost (Rs)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            data.forEach(record => {
+                const callTypeClass = record.type.toLowerCase();
+                html += `
+                    <tr>
+                        <td>${record.date}</td>
+                        <td>${record.time}</td>
+                        <td class="phone-number">${formatDisplayNumber(record.caller)}</td>
+                        <td class="phone-number">${formatDisplayNumber(record.receiver)}</td>
+                        <td>${formatDuration(record.duration)}</td>
+                        <td><span class="call-type-badge ${callTypeClass}">${record.type}</span></td>
+                        <td>${record.cost.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `</tbody></table></div>`;
+            resultsContainer.innerHTML = html;
+            resultCount.textContent = `${data.length} records`;
+        }
+
+        function formatDisplayNumber(number) {
+            if (number.startsWith('+92') && number.length === 13) {
+                return '0' + number.substring(3);
+            }
+            return number;
+        }
+
+        function updateStatistics(data) {
+            const total = data.length;
+            const durationSum = data.reduce((sum, record) => sum + record.duration, 0);
+            const avgDur = total > 0 ? Math.round(durationSum / total) : 0;
+            const costSum = data.reduce((sum, record) => sum + record.cost, 0);
+            
+            totalCalls.textContent = total;
+            totalDuration.textContent = `${Math.round(durationSum / 60)}m`;
+            avgDuration.textContent = `${Math.round(avgDur / 60)}m`;
+            totalCost.textContent = `Rs ${costSum.toFixed(2)}`;
+        }
+
+        function formatDuration(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+
+        function exportResults() {
+            if (currentData.length === 0) {
+                alert('No data to export');
+                return;
+            }
+            
+            let csvContent = "Date,Time,Caller,Receiver,Duration,Type,Cost\n";
+            
+            currentData.forEach(record => {
+                csvContent += `"${record.date}","${record.time}","${record.caller}","${record.receiver}","${formatDuration(record.duration)}","${record.type}","${record.cost}"\n`;
+            });
+            
+            const encodedUri = encodeURI('data:text/csv;charset=utf-8,' + csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `cdr_${currentPhoneNumber}_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function generatePDF() {
+            if (!currentData || currentData.length === 0) {
+                showError('No data available to generate PDF');
+                return;
+            }
+
+            pdfBtn.disabled = true;
+            pdfBtn.innerHTML = '<span class="loading"></span>Generating PDF...';
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Add content to PDF
+            doc.setFontSize(18);
+            doc.setTextColor(29, 94, 31);
+            doc.text('CDR Report - Pakistani Number', 20, 20);
+
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`Phone Number: ${formatDisplayNumber(currentPhoneNumber)}`, 20, 35);
+            doc.text(`Report Date: ${new Date().toLocaleDateString()}`, 20, 45);
+
+            const totalCallsVal = currentData.length;
+            const durationSum = currentData.reduce((sum, record) => sum + record.duration, 0);
+            const costSum = currentData.reduce((sum, record) => sum + record.cost, 0);
+            
+            doc.text(`Total Calls: ${totalCallsVal}`, 20, 60);
+            doc.text(`Total Duration: ${Math.round(durationSum / 60)} minutes`, 20, 70);
+            doc.text(`Total Cost: Rs ${costSum.toFixed(2)}`, 20, 80);
+
+            // Add table
+            const tableData = currentData.map(record => [
+                record.date,
+                record.time,
+                formatDisplayNumber(record.caller),
+                formatDisplayNumber(record.receiver),
+                formatDuration(record.duration),
+                record.type,
+                `Rs ${record.cost.toFixed(2)}`
+            ]);
+
+            doc.autoTable({
+                startY: 90,
+                head: [['Date', 'Time', 'Caller', 'Receiver', 'Duration', 'Type', 'Cost']],
+                body: tableData,
+                theme: 'grid',
+                headStyles: { fillColor: [29, 94, 31], textColor: 255 },
+                styles: { fontSize: 8 }
+            });
+
+            // Save PDF
+            const phoneNumber = formatDisplayNumber(currentPhoneNumber).replace(/[^a-zA-Z0-9]/g, '_');
+            doc.save(`CDR_Report_${phoneNumber}_${new Date().toISOString().slice(0,10)}.pdf`);
+
+            showSuccess('PDF generated successfully!');
+            pdfBtn.disabled = false;
+            pdfBtn.innerHTML = 'Download PDF';
+        }
+
+        function showCDRFile() {
+            if (!currentData || currentData.length === 0) {
+                showError('No data available to view');
+                return;
+            }
+
+            // Generate CDR file content
+            let fileContentText = "Date\tTime\tCaller\tReceiver\tDuration\tType\tCost\n";
+            
+            currentData.forEach(record => {
+                fileContentText += `${record.date}\t${record.time}\t${formatDisplayNumber(record.caller)}\t${formatDisplayNumber(record.receiver)}\t${formatDuration(record.duration)}\t${record.type}\tRs ${record.cost.toFixed(2)}\n`;
+            });
+
+            fileContent.textContent = fileContentText;
+            fileViewer.style.display = 'block';
+            fileViewer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideCDRFile() {
+            fileViewer.style.display = 'none';
+        }
+
+        function downloadCDRFileAsPDF() {
+            if (!currentData || currentData.length === 0) {
+                showError('No data available to download');
+                return;
+            }
+
+            fileDownloadBtn.disabled = true;
+            fileDownloadBtn.innerHTML = '<span class="loading"></span>Generating PDF...';
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            doc.setFontSize(18);
+            doc.setTextColor(29, 94, 31);
+            doc.text('CDR File - Pakistani Number', 20, 20);
+
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`Phone Number: ${formatDisplayNumber(currentPhoneNumber)}`, 20, 35);
+            doc.text(`Generated: ${new Date().toLocaleString()}`, 20, 45);
+
+            // Add CDR file content
+            let fileContentText = "Date\tTime\tCaller\tReceiver\tDuration\tType\tCost\n";
+            currentData.forEach(record => {
+                fileContentText += `${record.date}\t${record.time}\t${formatDisplayNumber(record.caller)}\t${formatDisplayNumber(record.receiver)}\t${formatDuration(record.duration)}\t${record.type}\tRs ${record.cost.toFixed(2)}\n`;
+            });
+
+            const lines = fileContentText.split('\n');
+            let yPosition = 60;
+            const lineHeight = 7;
+
+            lines.forEach(line => {
+                if (yPosition > 280) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+                doc.setFontSize(10);
+                doc.text(line, 20, yPosition);
+                yPosition += lineHeight;
+            });
+
+            const phoneNumber = formatDisplayNumber(currentPhoneNumber).replace(/[^a-zA-Z0-9]/g, '_');
+            doc.save(`CDR_File_${phoneNumber}_${new Date().toISOString().slice(0,10)}.pdf`);
+
+            showSuccess('CDR File PDF generated successfully!');
+            fileDownloadBtn.disabled = false;
+            fileDownloadBtn.innerHTML = 'Download CDR File as PDF';
+        }
+
+        function renderSearchHistory() {
+            if (searchHistory.length === 0) {
+                searchHistoryList.innerHTML = '<div style="padding: 0.5rem; color: #777;">No recent searches</div>';
+                return;
+            }
+            
+            let html = '';
+            searchHistory.forEach(number => {
+                html += `
+                    <div class="search-history-item" data-number="${number}">
+                        <span>${formatDisplayNumber(number)}</span>
+                        <span>→</span>
+                    </div>
+                `;
+            });
+            
+            searchHistoryList.innerHTML = html;
+            
+            document.querySelectorAll('.search-history-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const number = this.getAttribute('data-number');
+                    phoneNumberInput.value = formatDisplayNumber(number);
+                    searchCDR();
+                });
+            });
+        }
+
+        function clearSearchHistory() {
+            searchHistory = [];
+            localStorage.setItem('cdrSearchHistory', JSON.stringify(searchHistory));
+            renderSearchHistory();
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            setTimeout(() => successMessage.style.display = 'none', 5000);
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            setTimeout(() => errorMessage.style.display = 'none', 5000);
+        }
+
+        function hideMessages() {
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+        }
+
+        // Initialize with sample data
+        window.addEventListener('DOMContentLoaded', function() {
+            phoneNumberInput.value = '+923001234567';
+        });
+    </script>
+</body>
+</html>
